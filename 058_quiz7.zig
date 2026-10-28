@@ -156,8 +156,7 @@ const d_paths = [_]Path{
     },
 };
 
-const e_paths = [_]Path{
-    Path{
+const e_paths = [_]Path{ Path{
         .from = &e, // from: East Pond
         .to = &c, //   to: Cottage
         .dist = 2,
@@ -192,8 +191,8 @@ const TripItem = union(enum) {
             // Oops! The hermit forgot how to capture the union values
             // in a switch statement. Please capture each value as
             // 'p' so the print statements work!
-            .place => print("{s}", .{p.name}),
-            .path => print("--{}->", .{p.dist}),
+            .place |p| => print("{s}", .{p.name}),
+            .path |p| => print("--{}->", .{p.dist}),
         }
     }
 };
@@ -223,6 +222,7 @@ const NotebookEntry = struct {
 // |                      ...                       |
 // +---+----------------+----------------+----------+
 //
+
 const HermitsNotebook = struct {
     // Remember the array repetition function @splat()? It is a great way
     // to assign multiple items in an array without having to list them
