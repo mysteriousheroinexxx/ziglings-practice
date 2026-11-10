@@ -80,7 +80,7 @@ pub fn main() !void {
     y ^= x;
 
     // What must be written here?
-    ???;
+    x ^= y;
 
     print("x = {b}; y = {b}\n", .{ x, y });
 }
@@ -98,7 +98,7 @@ pub fn main() !void {
 //
 //    +-------------+
 //    | Celebration |
-//    | Area  * * * |
+//    | Area  Y A Y |
 //    +-------------+
 //
 // Please keep your celebrating within the area provided.
